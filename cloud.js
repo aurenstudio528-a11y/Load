@@ -413,13 +413,13 @@ async function openAccount() {
   loadApp(); watch();
 }
 
-window.RLCloud = { user: null, touch() {}, signOut, sync: () => sync({ pull: true }) };
+window.RLCloud = {
+  user: null,
+  touch() {},
+  signOut() {},
+  sync: async () => ({ local: true })
+};
+
 window.RLCloudTest = { merge };
-(async () => {
-  if (!CFG.url || !CFG.key) return gate("Falta configurar o Supabase em config.js.");
-  if (!crypto.subtle) return gate("Abra o site pelo endereço https.");
-  const error = await finishSignIn();
-  if (!getSession()?.user) return loginScreen(error);
-  await openAccount();
-})().catch(e => loginScreen("Algo deu errado: " + e.message));
-})();
+
+loadApp();
