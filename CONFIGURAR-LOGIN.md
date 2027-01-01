@@ -4,8 +4,8 @@
 Supabase > **SQL Editor** > New query > cole todo o `supabase/schema.sql` > **Run**.
 
 ## 2. Endereços (Supabase > Authentication > URL Configuration)
-- **Site URL:** `https://radarlocaal.netlify.app`
-- **Redirect URLs:** `https://radarlocaal.netlify.app/**`
+- **Site URL:** `https://load-fawn.vercel.app`
+- **Redirect URLs:** `https://load-fawn.vercel.app/**`
 
 ## 3. Google Cloud (confira)
 Credenciais > seu cliente OAuth > **URIs de redirecionamento autorizados**:
