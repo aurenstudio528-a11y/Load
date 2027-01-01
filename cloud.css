@@ -1,0 +1,9 @@
+/* conta e sincronização: usa as mesmas classes do app */
+html.rl-google:not(.rl-has-avatar) .user-av{background:var(--rl-google) center/cover;color:transparent}
+.rl-google-btn svg{width:20px;height:20px}
+.rl-account{margin-top:14px}
+.rl-who{display:flex;gap:12px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.rl-who img{width:44px;height:44px;border-radius:13px;flex:none}
+.rl-pill{position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:70;display:flex;gap:10px;align-items:center;width:max-content;max-width:92vw;background:#2a191b;border:1px solid #6b3b3b;color:#ffc1c1;border-radius:12px;padding:8px 12px;font-size:12px}
+.rl-pill.info{background:#141615;border-color:#ffffff24;color:#f2f2f2}
+.rl-pill button{text-decoration:underline;font-weight:600;white-space:nowrap}

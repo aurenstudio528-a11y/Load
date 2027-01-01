@@ -1,0 +1,10 @@
+.camp{max-width:760px}
+.camp .card{margin-bottom:12px}
+.camp-list{max-height:300px;overflow-y:auto;margin:6px 0 12px}
+.camp-list label{margin:0;padding:8px 0;color:var(--text);border-bottom:1px solid var(--line)}
+.camp-list span{min-width:0;overflow-wrap:anywhere}
+.camp-title{margin:18px 0 10px}
+.camp-hint{font-size:12px;margin-top:8px}
+.camp-warn{color:#f5b544;font-size:12px}
+.camp-warn:empty{display:none}
+.camp-src{font-size:12px;display:flex;flex-wrap:wrap;gap:4px 10px;overflow-wrap:anywhere}

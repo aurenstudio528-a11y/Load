@@ -1,0 +1,38 @@
+/* Otimização para celular e tablet. Só vale em tela de toque; no PC nada muda. */
+@media (pointer:coarse){
+/* desfoque em tempo real: o que mais pesa na rolagem */
+.topbar{backdrop-filter:none;background:#0b0b0bf5}
+.tabbar{backdrop-filter:none;background:#111312f5}
+.overlay.detail,.rl-panel{backdrop-filter:none}
+.rl-s-vidro .card,.rl-s-vidro .drawer,.rl-s-vidro .composer,.rl-s-vidro .bubble{backdrop-filter:none;background:color-mix(in srgb,#181818 max(var(--rl-solid),86%),transparent)}
+
+/* luzes de fundo: mesmas cores, sem filtro de desfoque */
+main[data-page]::before{filter:none!important;will-change:opacity}
+.rl-l-cinema main[data-page]::before{filter:opacity(var(--rl-fx,1))!important}
+.aurora i{will-change:transform}
+.card:after{display:none} /* brilho que segue o mouse: não existe no toque */
+
+/* tela de login */
+.gate:not(.over)::before{filter:none;will-change:transform,opacity}
+.gate:not(.over)::after{will-change:transform}
+.gate-card{backdrop-filter:none;background:linear-gradient(180deg,#262626f7,#181818fa)}
+.gate:not(.over) .gate-card{animation-name:rl-reveal}
+.gate:not(.over) .gate-logo{animation:none;box-shadow:0 0 26px color-mix(in srgb,var(--g) 30%,transparent)}
+
+/* ponto "ao vivo": pulsa por transform, sem repintar a cada quadro */
+i.live{position:relative;animation:none}
+i.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--g);opacity:0;animation:rl-ping 2s infinite}
+
+/* troca de página: mesmo deslize, sem fotografar a página inteira */
+html[data-dir=fwd] main[data-page]{animation:in-right .32s cubic-bezier(.22,1,.36,1) backwards}
+html[data-dir=back] main[data-page]{animation:in-left .32s cubic-bezier(.22,1,.36,1) backwards}
+
+/* listas longas: só desenha o cartão que está perto da tela */
+.cards .company{content-visibility:auto;contain-intrinsic-size:auto 340px}
+
+/* com o radar aberto, o que está atrás dele fica pausado */
+body:has(>.rd) .aurora i,body:has(>.rd) main::before{animation-play-state:paused}
+}
+@keyframes rl-reveal{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes rl-ping{from{opacity:.4;transform:scale(1)}to{opacity:0;transform:scale(3.2)}}
+@media (prefers-reduced-motion:reduce){i.live::after,html[data-dir] main[data-page]{animation:none!important}}
